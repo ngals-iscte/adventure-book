@@ -5,4 +5,7 @@ spring:
     url:
       jdbc:h2:file:./data/adventurebook
     driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
 

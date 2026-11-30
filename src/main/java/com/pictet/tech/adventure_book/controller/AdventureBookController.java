@@ -2,7 +2,8 @@ package com.pictet.tech.adventure_book.controller;
 
 import com.pictet.tech.adventure_book.model.dto.BookImportDTO;
 import com.pictet.tech.adventure_book.model.dto.BookSummaryDTO;
-import com.pictet.tech.adventure_book.service.AdventureBookService;
+import com.pictet.tech.adventure_book.service.book.AdventureBookService;
+import jakarta.validation.Valid;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -33,8 +34,8 @@ public class AdventureBookController {
   }
 
   @PostMapping
-  public ResponseEntity<String> registerBook(@RequestBody BookImportDTO adventureBookDTO) {
-    adventureBookService.saveBook(adventureBookDTO);
+  public ResponseEntity<String> registerBook(@Valid @RequestBody BookImportDTO adventureBookDTO) {
+    adventureBookService.registerBook(adventureBookDTO);
     return new ResponseEntity<>("Book registered", HttpStatus.OK);
   }
 }

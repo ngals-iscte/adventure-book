@@ -1,4 +1,4 @@
-package com.pictet.tech.adventure_book.service;
+package com.pictet.tech.adventure_book.service.book;
 
 import com.pictet.tech.adventure_book.model.dto.BookImportDTO;
 import com.pictet.tech.adventure_book.model.dto.OptionDTO;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class AdventureBookMapper {
 
-  public AdventureBook mapper(BookImportDTO dto) {
+  public AdventureBook map(BookImportDTO dto) {
     AdventureBook adventureBook = new AdventureBook();
     adventureBook.setTitle(dto.title());
     adventureBook.setAuthor(dto.author());

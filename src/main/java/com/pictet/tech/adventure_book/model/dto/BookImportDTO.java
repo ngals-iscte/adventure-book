@@ -12,4 +12,9 @@ public record BookImportDTO(
     @NotBlank String author,
     Difficulty difficulty,
     Set<String> categories,
-    @NotEmpty List<@Valid SectionDTO> sections) {}
+    @NotEmpty List<@Valid SectionDTO> sections) {
+
+  public BookImportDTO {
+    categories = categories == null ? Set.of() : Set.copyOf(categories);
+  }
+}

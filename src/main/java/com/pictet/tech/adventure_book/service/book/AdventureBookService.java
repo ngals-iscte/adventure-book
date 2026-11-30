@@ -1,4 +1,4 @@
-package com.pictet.tech.adventure_book.service;
+package com.pictet.tech.adventure_book.service.book;
 
 import com.pictet.tech.adventure_book.model.dto.BookImportDTO;
 import com.pictet.tech.adventure_book.model.dto.BookSummaryDTO;
@@ -14,7 +14,8 @@ import org.springframework.stereotype.Service;
 public class AdventureBookService {
 
   private AdventureBookRepository adventureBookRepository;
-  private AdventureBookMapper adventureBookMapper;
+  private AdventureBookMapper mapper;
+  private AdventureBookValidator validator;
 
   public List<BookSummaryDTO> getBooks(
       String title, String author, String category, String difficulty) {
@@ -32,8 +33,9 @@ public class AdventureBookService {
         .toList();
   }
 
-  public void saveBook(BookImportDTO adventureBookDTO) {
-    AdventureBook adventureBook = adventureBookMapper.mapper(adventureBookDTO);
+  public void registerBook(BookImportDTO adventureBookDTO) {
+    validator.validate(adventureBookDTO);
+    AdventureBook adventureBook = mapper.map(adventureBookDTO);
     adventureBookRepository.save(adventureBook);
   }
 

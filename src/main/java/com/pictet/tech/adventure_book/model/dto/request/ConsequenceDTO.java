@@ -1,4 +1,4 @@
-package com.pictet.tech.adventure_book.model.dto;
+package com.pictet.tech.adventure_book.model.dto.request;
 
 import com.pictet.tech.adventure_book.model.enums.ConsequenceType;
 import jakarta.validation.constraints.NotBlank;

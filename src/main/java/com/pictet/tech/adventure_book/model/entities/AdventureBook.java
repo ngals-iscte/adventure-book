@@ -3,6 +3,7 @@ package com.pictet.tech.adventure_book.model.entities;
 import com.pictet.tech.adventure_book.model.enums.Difficulty;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -27,6 +28,7 @@ public class AdventureBook {
 
   @Id @GeneratedValue private UUID id;
 
+  @Column(nullable = false, unique = true, length = 25)
   private String title;
 
   private String author;
@@ -43,4 +45,12 @@ public class AdventureBook {
   @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
   @OrderBy("number")
   private List<Section> sections = new ArrayList<>();
+
+  public boolean addCategory(String category) {
+    return this.categories.add(category);
+  }
+
+  public boolean removeCategory(String category) {
+    return this.categories.remove(category);
+  }
 }

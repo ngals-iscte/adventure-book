@@ -1,9 +1,9 @@
 package com.pictet.tech.adventure_book.service.book;
 
 import com.pictet.tech.adventure_book.exception.InvalidBookException;
-import com.pictet.tech.adventure_book.model.dto.BookImportDTO;
-import com.pictet.tech.adventure_book.model.dto.OptionDTO;
-import com.pictet.tech.adventure_book.model.dto.SectionDTO;
+import com.pictet.tech.adventure_book.model.dto.request.BookImportDTO;
+import com.pictet.tech.adventure_book.model.dto.request.OptionDTO;
+import com.pictet.tech.adventure_book.model.dto.request.SectionDTO;
 import com.pictet.tech.adventure_book.model.enums.SectionType;
 import java.util.ArrayList;
 import java.util.HashSet;

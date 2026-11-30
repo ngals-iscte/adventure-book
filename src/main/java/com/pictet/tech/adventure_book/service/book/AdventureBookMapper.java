@@ -1,8 +1,9 @@
 package com.pictet.tech.adventure_book.service.book;
 
-import com.pictet.tech.adventure_book.model.dto.BookImportDTO;
-import com.pictet.tech.adventure_book.model.dto.OptionDTO;
-import com.pictet.tech.adventure_book.model.dto.SectionDTO;
+import com.pictet.tech.adventure_book.model.dto.request.BookImportDTO;
+import com.pictet.tech.adventure_book.model.dto.request.OptionDTO;
+import com.pictet.tech.adventure_book.model.dto.request.SectionDTO;
+import com.pictet.tech.adventure_book.model.dto.response.BookSummaryDTO;
 import com.pictet.tech.adventure_book.model.entities.AdventureBook;
 import com.pictet.tech.adventure_book.model.entities.Consequence;
 import com.pictet.tech.adventure_book.model.entities.Option;
@@ -25,6 +26,15 @@ public class AdventureBookMapper {
     adventureBook.setSections(sections);
 
     return adventureBook;
+  }
+
+  public BookSummaryDTO mapToSummaryDTO(AdventureBook book) {
+    return new BookSummaryDTO(
+        book.getId(),
+        book.getTitle(),
+        book.getAuthor(),
+        book.getDifficulty(),
+        book.getCategories());
   }
 
   private void sectionsMapper(BookImportDTO dto, List<Section> sections, AdventureBook book) {

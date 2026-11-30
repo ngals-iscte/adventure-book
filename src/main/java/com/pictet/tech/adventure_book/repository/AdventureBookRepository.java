@@ -25,4 +25,6 @@ public interface AdventureBookRepository extends JpaRepository<AdventureBook, UU
       @Param("author") String author,
       @Param("category") String category,
       @Param("difficulty") Difficulty difficulty);
+
+  AdventureBook getAdventureBookById(UUID id);
 }

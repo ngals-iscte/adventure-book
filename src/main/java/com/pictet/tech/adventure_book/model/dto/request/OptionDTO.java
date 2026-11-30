@@ -1,4 +1,4 @@
-package com.pictet.tech.adventure_book.model.dto;
+package com.pictet.tech.adventure_book.model.dto.request;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

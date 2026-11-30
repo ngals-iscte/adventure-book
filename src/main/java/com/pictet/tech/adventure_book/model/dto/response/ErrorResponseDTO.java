@@ -1,4 +1,4 @@
-package com.pictet.tech.adventure_book.model.dto;
+package com.pictet.tech.adventure_book.model.dto.response;
 
 import java.util.List;
 

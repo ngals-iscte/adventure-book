@@ -10,16 +10,16 @@ import com.pictet.tech.adventure_book.repository.AdventureBookRepository;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class AdventureBookService {
 
-  private AdventureBookRepository adventureBookRepository;
-  private AdventureBookMapper mapper;
-  private AdventureBookValidator validator;
+  private final AdventureBookRepository adventureBookRepository;
+  private final AdventureBookMapper mapper;
+  private final AdventureBookValidator validator;
 
   public List<BookSummaryDTO> getBooks(
       String title, String author, String category, String difficulty) {
@@ -42,37 +42,26 @@ public class AdventureBookService {
   }
 
   public BookSummaryDTO getBook(UUID bookId) {
-    try {
-      return mapper.mapToSummaryDTO(adventureBookRepository.getAdventureBookById(bookId));
-    } catch (Exception _) {
-      throw new BookNotFoundException();
-    }
+    AdventureBook book = findBook(bookId);
+    return mapper.mapToSummaryDTO(book);
   }
 
-  public boolean addCategory(BookCategoryDTO categoryDTO) {
-    try {
-      AdventureBook book = adventureBookRepository.getAdventureBookById(categoryDTO.id());
-      if (book.addCategory(categoryDTO.category().trim().toUpperCase(Locale.ROOT))) {
-        adventureBookRepository.save(book);
-        return true;
-      }
-      return false;
-    } catch (Exception _) {
-      throw new BookNotFoundException();
+  public boolean addCategory(UUID bookId, BookCategoryDTO categoryDTO) {
+    AdventureBook book = findBook(bookId);
+    if (book.addCategory(categoryDTO.category().trim().toUpperCase(Locale.ROOT))) {
+      adventureBookRepository.save(book);
+      return true;
     }
+    return false;
   }
 
-  public boolean removeCategory(BookCategoryDTO categoryDTO) {
-    try {
-      AdventureBook book = adventureBookRepository.getAdventureBookById(categoryDTO.id());
-      if (book.removeCategory(categoryDTO.category().toUpperCase(Locale.ROOT))) {
-        adventureBookRepository.save(book);
-        return true;
-      }
-      return false;
-    } catch (Exception _) {
-      throw new BookNotFoundException();
+  public boolean removeCategory(UUID bookId, BookCategoryDTO categoryDTO) {
+    AdventureBook book = findBook(bookId);
+    if (book.removeCategory(categoryDTO.category().toUpperCase(Locale.ROOT))) {
+      adventureBookRepository.save(book);
+      return true;
     }
+    return false;
   }
 
   public void registerBook(BookImportDTO adventureBookDTO) {
@@ -88,6 +77,10 @@ public class AdventureBookService {
   private Difficulty normalizeDifficulty(String difficulty) {
     return (difficulty == null || difficulty.isBlank())
         ? null
-        : Difficulty.valueOf(difficulty.trim().toUpperCase());
+        : Difficulty.valueOf(difficulty.trim().toUpperCase(Locale.ROOT));
+  }
+
+  private AdventureBook findBook(UUID bookId) {
+    return adventureBookRepository.findById(bookId).orElseThrow(BookNotFoundException::new);
   }
 }

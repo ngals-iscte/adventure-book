@@ -21,14 +21,14 @@ public class GlobalExceptionHandler {
         HttpStatus.UNPROCESSABLE_CONTENT, "Username not available", List.of(ex.getMessage()));
   }
 
-  @ExceptionHandler(PlayerNotFoundException.class)
-  public ResponseEntity<ErrorResponseDTO> handlePlayerNotFound(PlayerNotFoundException ex) {
-    return build(HttpStatus.NOT_FOUND, "Player not found", List.of(ex.getMessage()));
-  }
-
   @ExceptionHandler(BookNotFoundException.class)
   public ResponseEntity<ErrorResponseDTO> handleBookNotFound(BookNotFoundException ex) {
     return build(HttpStatus.NOT_FOUND, "Book not found", List.of(ex.getMessage()));
+  }
+
+  @ExceptionHandler(InvalidMoveException.class)
+  public ResponseEntity<ErrorResponseDTO> handleInvalidMoveException(InvalidMoveException ex) {
+    return build(HttpStatus.CONFLICT, ex.getMessage(), List.of(ex.getMessage()));
   }
 
   private ResponseEntity<ErrorResponseDTO> build(

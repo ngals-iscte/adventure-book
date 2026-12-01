@@ -15,9 +15,10 @@ public interface AdventureBookRepository extends JpaRepository<AdventureBook, UU
   @Query(
       """
       SELECT DISTINCT b FROM AdventureBook b
+      LEFT JOIN b.categories c
       WHERE (:title IS NULL OR LOWER(b.title) LIKE LOWER(CONCAT('%', :title, '%')))
       AND (:author IS NULL OR LOWER(b.author) LIKE LOWER(CONCAT('%', :author, '%')))
-      AND (:category IS NULL OR :category MEMBER OF b.categories)
+      AND (:category IS NULL OR LOWER(c) LIKE LOWER(CONCAT('%', :category, '%')))
       AND (:difficulty IS NULL OR b.difficulty = :difficulty)
       """)
   List<AdventureBook> searchBooks(
@@ -25,6 +26,4 @@ public interface AdventureBookRepository extends JpaRepository<AdventureBook, UU
       @Param("author") String author,
       @Param("category") String category,
       @Param("difficulty") Difficulty difficulty);
-
-  AdventureBook getAdventureBookById(UUID id);
 }

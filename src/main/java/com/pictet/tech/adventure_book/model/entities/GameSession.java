@@ -2,6 +2,8 @@ package com.pictet.tech.adventure_book.model.entities;
 
 import com.pictet.tech.adventure_book.model.enums.GameStatus;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -22,9 +24,10 @@ public class GameSession {
   @ManyToOne(fetch = FetchType.LAZY)
   private AdventureBook book;
 
+  @Enumerated(EnumType.STRING)
   private GameStatus gameStatus;
 
   private Integer playerHealth;
 
-  private Integer currentSectionId;
+  private Integer currentSectionNumber;
 }

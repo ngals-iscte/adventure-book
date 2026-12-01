@@ -1,36 +1,37 @@
 package com.pictet.tech.adventure_book.service.player;
 
-import com.pictet.tech.adventure_book.exception.PlayerNotFoundException;
 import com.pictet.tech.adventure_book.exception.UsernameNotAvailableException;
 import com.pictet.tech.adventure_book.model.dto.request.PlayerRegisterDTO;
-import com.pictet.tech.adventure_book.model.dto.response.PlayerSessionsDTO;
 import com.pictet.tech.adventure_book.model.entities.Player;
 import com.pictet.tech.adventure_book.repository.PlayerRepository;
 import java.util.Locale;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class PlayerService {
-  private PlayerRepository playerRepository;
+  private final PlayerRepository playerRepository;
 
   public void registerPlayer(PlayerRegisterDTO dto) {
-    try {
-      Player player = new Player();
-      player.setUsername(dto.username().trim().toLowerCase(Locale.ROOT));
-      playerRepository.save(player);
-    } catch (Exception _) {
-      throw new UsernameNotAvailableException();
-    }
+    registerPlayer(dto.username().trim().toLowerCase(Locale.ROOT));
   }
 
-  public PlayerSessionsDTO getPlayer(String username) {
+  public Player getOrRegisterPlayer(String username) {
+    String normalizedUsername = username.trim().toLowerCase(Locale.ROOT);
+    return playerRepository
+        .getPlayerByUsername(normalizedUsername)
+        .orElseGet(() -> registerPlayer(normalizedUsername));
+  }
+
+  private Player registerPlayer(String username) {
     try {
-      return new PlayerSessionsDTO(
-          playerRepository.getPlayerByUsername(username).getGameSessionList());
+      Player player = new Player();
+      player.setUsername(username);
+      playerRepository.save(player);
+      return player;
     } catch (Exception _) {
-      throw new PlayerNotFoundException();
+      throw new UsernameNotAvailableException();
     }
   }
 }

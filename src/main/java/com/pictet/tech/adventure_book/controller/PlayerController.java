@@ -5,7 +5,7 @@ import com.pictet.tech.adventure_book.model.dto.response.PlayerSessionsDTO;
 import com.pictet.tech.adventure_book.service.player.PlayerService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,11 +15,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@AllArgsConstructor
+@RequiredArgsConstructor
 @RequestMapping("/api/adventure/player")
 public class PlayerController {
 
-  private PlayerService playerService;
+  private final PlayerService playerService;
 
   @PostMapping
   public ResponseEntity<String> registerPlayer(@Valid @RequestBody PlayerRegisterDTO player) {
@@ -29,7 +29,8 @@ public class PlayerController {
 
   @GetMapping
   public ResponseEntity<PlayerSessionsDTO> getPlayerSessions(@NotBlank String username) {
-    PlayerSessionsDTO playerSessionsDTO = playerService.getPlayer(username);
+    PlayerSessionsDTO playerSessionsDTO =
+        new PlayerSessionsDTO(playerService.getOrRegisterPlayer(username).getGameSessionList());
     return new ResponseEntity<>(playerSessionsDTO, HttpStatus.OK);
   }
 }

@@ -7,7 +7,7 @@ import com.pictet.tech.adventure_book.service.book.AdventureBookService;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,11 +21,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@AllArgsConstructor
+@RequiredArgsConstructor
 @RequestMapping("/api/adventure/books")
 public class AdventureBookController {
 
-  private AdventureBookService adventureBookService;
+  private final AdventureBookService adventureBookService;
 
   @GetMapping
   public ResponseEntity<List<BookSummaryDTO>> getAdventureBooks(
@@ -39,29 +39,31 @@ public class AdventureBookController {
   }
 
   @GetMapping("/{bookId}")
-  public ResponseEntity<BookSummaryDTO> getBookById(@PathVariable @RequestParam UUID bookId) {
+  public ResponseEntity<BookSummaryDTO> getBookById(@PathVariable UUID bookId) {
     BookSummaryDTO dto = adventureBookService.getBook(bookId);
     return new ResponseEntity<>(dto, HttpStatus.OK);
   }
 
-  @PutMapping("/categories")
-  public ResponseEntity<String> addCategory(@RequestBody @Valid BookCategoryDTO category) {
-    if (adventureBookService.addCategory(category)) {
+  @PutMapping("/{bookId}/categories")
+  public ResponseEntity<String> addCategory(
+      @PathVariable UUID bookId, @RequestBody @Valid BookCategoryDTO category) {
+    if (adventureBookService.addCategory(bookId, category)) {
       return new ResponseEntity<>("Category successfully added", HttpStatus.CREATED);
     }
     return new ResponseEntity<>("Category already exists", HttpStatus.CONFLICT);
   }
 
-  @DeleteMapping("/categories")
-  public ResponseEntity<String> removeCategory(@RequestBody @Valid BookCategoryDTO category) {
-    if (adventureBookService.removeCategory(category)) {
+  @DeleteMapping("/{bookId}/categories")
+  public ResponseEntity<String> removeCategory(
+      @PathVariable UUID bookId, @RequestBody @Valid BookCategoryDTO category) {
+    if (adventureBookService.removeCategory(bookId, category)) {
       return new ResponseEntity<>("Category successfully removed", HttpStatus.OK);
     }
     return new ResponseEntity<>("Category don't exists", HttpStatus.NOT_FOUND);
   }
 
   @PostMapping
-  public ResponseEntity<String> registerBook(@Valid @RequestBody BookImportDTO adventureBookDTO) {
+  public ResponseEntity<String> registerBook(@RequestBody @Valid BookImportDTO adventureBookDTO) {
     adventureBookService.registerBook(adventureBookDTO);
     return new ResponseEntity<>("Book registered", HttpStatus.CREATED);
   }

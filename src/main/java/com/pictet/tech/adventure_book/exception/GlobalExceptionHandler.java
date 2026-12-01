@@ -31,6 +31,24 @@ public class GlobalExceptionHandler {
     return build(HttpStatus.CONFLICT, ex.getMessage(), List.of(ex.getMessage()));
   }
 
+  @ExceptionHandler(GameStatusChangeException.class)
+  public ResponseEntity<ErrorResponseDTO> handleGameStatusChangeException(
+      GameStatusChangeException ex) {
+    return build(HttpStatus.CONFLICT, ex.getMessage(), List.of(ex.getMessage()));
+  }
+
+  @ExceptionHandler(GameSessionNotFoundException.class)
+  public ResponseEntity<ErrorResponseDTO> handleGameSessionNotFoundException(
+      GameSessionNotFoundException ex) {
+    return build(HttpStatus.NOT_FOUND, ex.getMessage(), List.of(ex.getMessage()));
+  }
+
+  @ExceptionHandler(SectionNotFoundException.class)
+  public ResponseEntity<ErrorResponseDTO> handleSectionNotFoundException(
+      SectionNotFoundException ex) {
+    return build(HttpStatus.NOT_FOUND, ex.getMessage(), List.of(ex.getMessage()));
+  }
+
   private ResponseEntity<ErrorResponseDTO> build(
       HttpStatus httpStatus, String message, List<String> details) {
     return ResponseEntity.status(httpStatus)

@@ -1,6 +1,7 @@
 package com.pictet.tech.adventure_book.service.game;
 
 import com.pictet.tech.adventure_book.model.dto.response.GameSessionDTO;
+import com.pictet.tech.adventure_book.model.dto.response.GameSessionSummaryDTO;
 import com.pictet.tech.adventure_book.model.dto.response.OptionViewDTO;
 import com.pictet.tech.adventure_book.model.dto.response.SectionViewDTO;
 import com.pictet.tech.adventure_book.model.entities.GameSession;
@@ -17,6 +18,14 @@ public class GameSessionMapper {
         mapSection(section),
         gameSession.getGameStatus(),
         lastConsequence);
+  }
+
+  public GameSessionSummaryDTO mapSummary(GameSession gameSession) {
+    return new GameSessionSummaryDTO(
+        gameSession.getId(),
+        gameSession.getBook().getTitle(),
+        gameSession.getGameStatus(),
+        gameSession.getPlayerHealth());
   }
 
   private SectionViewDTO mapSection(Section section) {

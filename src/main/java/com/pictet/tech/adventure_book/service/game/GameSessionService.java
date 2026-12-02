@@ -5,6 +5,7 @@ import static com.pictet.tech.adventure_book.utils.Constants.MAX_HEALTH;
 import com.pictet.tech.adventure_book.exception.BookNotFoundException;
 import com.pictet.tech.adventure_book.exception.GameSessionNotFoundException;
 import com.pictet.tech.adventure_book.exception.GameStatusChangeException;
+import com.pictet.tech.adventure_book.exception.InvalidBookException;
 import com.pictet.tech.adventure_book.exception.InvalidMoveException;
 import com.pictet.tech.adventure_book.exception.SectionNotFoundException;
 import com.pictet.tech.adventure_book.model.dto.request.GameStartDTO;
@@ -22,6 +23,7 @@ import com.pictet.tech.adventure_book.repository.AdventureBookRepository;
 import com.pictet.tech.adventure_book.repository.GameSessionRepository;
 import com.pictet.tech.adventure_book.repository.SectionRepository;
 import com.pictet.tech.adventure_book.service.player.PlayerService;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -45,7 +47,7 @@ public class GameSessionService {
     Section section =
         sectionRepository
             .findByBookIdAndType(book.getId(), SectionType.BEGIN)
-            .orElseThrow(() -> new SectionNotFoundException("Selected book has no begin"));
+            .orElseThrow(() -> new InvalidBookException(List.of("Selected book has no begin")));
     Player player = playerService.getOrRegisterPlayer(startDTO.username());
     GameSession gameSession = new GameSession();
     gameSession.setBook(book);

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface SectionRepository extends JpaRepository<Section, UUID> {
 
-  Section findByBook_IdAndType(UUID bookId, SectionType type);
+  Optional<Section> findByBookIdAndType(UUID bookId, SectionType type);
 
-  Optional<Section> findByBook_IdAndNumber(UUID bookId, Integer number);
+  Optional<Section> findByBookIdAndNumber(UUID bookId, Integer number);
 }

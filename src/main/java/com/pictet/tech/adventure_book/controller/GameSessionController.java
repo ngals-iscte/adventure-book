@@ -9,6 +9,7 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -18,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/adventure/game")
+@RequestMapping("/api/adventure/games")
 public class GameSessionController {
 
   private final GameSessionService gameSessionService;
@@ -26,6 +27,11 @@ public class GameSessionController {
   @PostMapping
   public ResponseEntity<GameSessionDTO> startGame(@Valid @RequestBody GameStartDTO dto) {
     return new ResponseEntity<>(gameSessionService.startGame(dto), HttpStatus.CREATED);
+  }
+
+  @GetMapping("/{id}")
+  public ResponseEntity<GameSessionDTO> get(@PathVariable UUID id) {
+    return new ResponseEntity<>(gameSessionService.get(id), HttpStatus.OK);
   }
 
   @PostMapping("/{id}/moves")

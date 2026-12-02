@@ -1,6 +1,5 @@
 package com.pictet.tech.adventure_book.controller;
 
-import com.pictet.tech.adventure_book.model.dto.request.BookCategoryDTO;
 import com.pictet.tech.adventure_book.model.dto.request.BookImportDTO;
 import com.pictet.tech.adventure_book.model.dto.response.BookSummaryDTO;
 import com.pictet.tech.adventure_book.service.book.AdventureBookService;
@@ -44,18 +43,18 @@ public class AdventureBookController {
     return new ResponseEntity<>(dto, HttpStatus.OK);
   }
 
-  @PutMapping("/{bookId}/categories")
+  @PutMapping("/{bookId}/categories/{category}")
   public ResponseEntity<String> addCategory(
-      @PathVariable UUID bookId, @RequestBody @Valid BookCategoryDTO category) {
+      @PathVariable UUID bookId, @PathVariable String category) {
     if (adventureBookService.addCategory(bookId, category)) {
       return new ResponseEntity<>("Category successfully added", HttpStatus.CREATED);
     }
     return new ResponseEntity<>("Category already exists", HttpStatus.CONFLICT);
   }
 
-  @DeleteMapping("/{bookId}/categories")
+  @DeleteMapping("/{bookId}/categories/{category}")
   public ResponseEntity<String> removeCategory(
-      @PathVariable UUID bookId, @RequestBody @Valid BookCategoryDTO category) {
+      @PathVariable UUID bookId, @PathVariable String category) {
     if (adventureBookService.removeCategory(bookId, category)) {
       return new ResponseEntity<>("Category successfully removed", HttpStatus.OK);
     }

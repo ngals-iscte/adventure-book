@@ -1,7 +1,7 @@
 package com.pictet.tech.adventure_book.service.book;
 
 import com.pictet.tech.adventure_book.exception.BookNotFoundException;
-import com.pictet.tech.adventure_book.model.dto.request.BookCategoryDTO;
+import com.pictet.tech.adventure_book.exception.InvalidDifficultyException;
 import com.pictet.tech.adventure_book.model.dto.request.BookImportDTO;
 import com.pictet.tech.adventure_book.model.dto.response.BookSummaryDTO;
 import com.pictet.tech.adventure_book.model.entities.AdventureBook;
@@ -12,8 +12,10 @@ import java.util.Locale;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional(readOnly = true)
 @RequiredArgsConstructor
 public class AdventureBookService {
 
@@ -30,15 +32,7 @@ public class AdventureBookService {
             normalize(author),
             normalize(category),
             normalizeDifficulty(difficulty));
-    return books.stream()
-        .map(book ->
-            new BookSummaryDTO(
-                book.getId(),
-                book.getTitle(),
-                book.getAuthor(),
-                book.getDifficulty(),
-                book.getCategories()))
-        .toList();
+    return books.stream().map(mapper::mapToSummaryDTO).toList();
   }
 
   public BookSummaryDTO getBook(UUID bookId) {
@@ -46,24 +40,27 @@ public class AdventureBookService {
     return mapper.mapToSummaryDTO(book);
   }
 
-  public boolean addCategory(UUID bookId, BookCategoryDTO categoryDTO) {
+  @Transactional
+  public boolean addCategory(UUID bookId, String category) {
     AdventureBook book = findBook(bookId);
-    if (book.addCategory(categoryDTO.category().trim().toUpperCase(Locale.ROOT))) {
+    if (book.addCategory(category.trim().toUpperCase(Locale.ROOT))) {
       adventureBookRepository.save(book);
       return true;
     }
     return false;
   }
 
-  public boolean removeCategory(UUID bookId, BookCategoryDTO categoryDTO) {
+  @Transactional
+  public boolean removeCategory(UUID bookId, String category) {
     AdventureBook book = findBook(bookId);
-    if (book.removeCategory(categoryDTO.category().toUpperCase(Locale.ROOT))) {
+    if (book.removeCategory(category.trim().toUpperCase(Locale.ROOT))) {
       adventureBookRepository.save(book);
       return true;
     }
     return false;
   }
 
+  @Transactional
   public void registerBook(BookImportDTO adventureBookDTO) {
     validator.validate(adventureBookDTO);
     AdventureBook adventureBook = mapper.map(adventureBookDTO);
@@ -75,9 +72,15 @@ public class AdventureBookService {
   }
 
   private Difficulty normalizeDifficulty(String difficulty) {
-    return (difficulty == null || difficulty.isBlank())
-        ? null
-        : Difficulty.valueOf(difficulty.trim().toUpperCase(Locale.ROOT));
+    return (difficulty == null || difficulty.isBlank()) ? null : getDifficulty(difficulty);
+  }
+
+  private Difficulty getDifficulty(String difficulty) {
+    try {
+      return Difficulty.valueOf(difficulty.trim().toUpperCase(Locale.ROOT));
+    } catch (IllegalArgumentException e) {
+      throw new InvalidDifficultyException("Unknown difficulty: " + difficulty);
+    }
   }
 
   private AdventureBook findBook(UUID bookId) {

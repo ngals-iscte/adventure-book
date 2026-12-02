@@ -22,15 +22,15 @@ import com.pictet.tech.adventure_book.repository.AdventureBookRepository;
 import com.pictet.tech.adventure_book.repository.GameSessionRepository;
 import com.pictet.tech.adventure_book.repository.SectionRepository;
 import com.pictet.tech.adventure_book.service.player.PlayerService;
-import jakarta.transaction.Transactional;
 import java.util.Objects;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
+@RequiredArgsConstructor
 public class GameSessionService {
 
   private final AdventureBookRepository adventureBookRepository;
@@ -42,7 +42,10 @@ public class GameSessionService {
   public GameSessionDTO startGame(GameStartDTO startDTO) {
     AdventureBook book =
         adventureBookRepository.findById(startDTO.bookId()).orElseThrow(BookNotFoundException::new);
-    Section section = sectionRepository.findByBook_IdAndType(book.getId(), SectionType.BEGIN);
+    Section section =
+        sectionRepository
+            .findByBookIdAndType(book.getId(), SectionType.BEGIN)
+            .orElseThrow(() -> new SectionNotFoundException("Selected book has no begin"));
     Player player = playerService.getOrRegisterPlayer(startDTO.username());
     GameSession gameSession = new GameSession();
     gameSession.setBook(book);
@@ -51,6 +54,14 @@ public class GameSessionService {
     gameSession.setGameStatus(GameStatus.IN_PROGRESS);
     gameSession.setPlayerHealth(MAX_HEALTH);
     gameSessionRepository.save(gameSession);
+    return mapper.map(gameSession, section, null);
+  }
+
+  @Transactional(readOnly = true)
+  public GameSessionDTO get(UUID gameSessionId) {
+    GameSession gameSession = findGameSession(gameSessionId);
+    UUID bookId = gameSession.getBook().getId();
+    Section section = findSection(bookId, gameSession.getCurrentSectionNumber());
     return mapper.map(gameSession, section, null);
   }
 
@@ -110,7 +121,7 @@ public class GameSessionService {
 
   private Section findSection(UUID bookId, Integer sectionNumber) {
     return sectionRepository
-        .findByBook_IdAndNumber(bookId, sectionNumber)
+        .findByBookIdAndNumber(bookId, sectionNumber)
         .orElseThrow(
             () -> new SectionNotFoundException("Section " + sectionNumber + " was not found"));
   }
@@ -131,7 +142,7 @@ public class GameSessionService {
   }
 
   private void checkGameIsFinished(GameSession gameSession, Section section) {
-    if (Objects.equals(gameSession.getPlayerHealth(), 0)) {
+    if (gameSession.getPlayerHealth() <= 0) {
       gameSession.setGameStatus(GameStatus.GAME_OVER);
     } else if (section.getType() == SectionType.END) {
       gameSession.setGameStatus(GameStatus.COMPLETED);

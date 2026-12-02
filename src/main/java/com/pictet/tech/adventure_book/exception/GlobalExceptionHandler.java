@@ -14,13 +14,6 @@ public class GlobalExceptionHandler {
     return build(HttpStatus.BAD_REQUEST, "Invalid book", ex.getErrors());
   }
 
-  @ExceptionHandler(UsernameNotAvailableException.class)
-  public ResponseEntity<ErrorResponseDTO> handleUsernameNotAvailable(
-      UsernameNotAvailableException ex) {
-    return build(
-        HttpStatus.UNPROCESSABLE_CONTENT, "Username not available", List.of(ex.getMessage()));
-  }
-
   @ExceptionHandler(BookNotFoundException.class)
   public ResponseEntity<ErrorResponseDTO> handleBookNotFound(BookNotFoundException ex) {
     return build(HttpStatus.NOT_FOUND, "Book not found", List.of(ex.getMessage()));
@@ -47,6 +40,12 @@ public class GlobalExceptionHandler {
   public ResponseEntity<ErrorResponseDTO> handleSectionNotFoundException(
       SectionNotFoundException ex) {
     return build(HttpStatus.NOT_FOUND, ex.getMessage(), List.of(ex.getMessage()));
+  }
+
+  @ExceptionHandler(InvalidDifficultyException.class)
+  public ResponseEntity<ErrorResponseDTO> handleInvalidDifficultyException(
+      InvalidDifficultyException ex) {
+    return build(HttpStatus.BAD_REQUEST, "Invalid difficulty", List.of(ex.getMessage()));
   }
 
   private ResponseEntity<ErrorResponseDTO> build(

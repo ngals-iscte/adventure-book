@@ -163,10 +163,6 @@
         {
           "description": "Ignore it and continue forward",
           "gotoId": 800
-        },
-        {
-          "description": "Investigate the movement",
-          "gotoId": 666
         }
       ]
     },
@@ -174,11 +170,6 @@
       "id": 1000,
       "text": "You manage to swim across, shivering but alive. The glowing crystals ahead light your way to a massive door.",
       "type": "END"
-    },
-    {
-      "id": 666,
-      "text": "An unreachable dead end. You shouldn't be here.",
-      "type": "NODE"
     }
   ]
 }

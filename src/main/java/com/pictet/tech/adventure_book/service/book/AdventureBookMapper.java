@@ -9,6 +9,7 @@ import com.pictet.tech.adventure_book.model.entities.Consequence;
 import com.pictet.tech.adventure_book.model.entities.Option;
 import com.pictet.tech.adventure_book.model.entities.Section;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import org.springframework.stereotype.Component;
 
@@ -34,7 +35,7 @@ public class AdventureBookMapper {
         book.getTitle(),
         book.getAuthor(),
         book.getDifficulty(),
-        book.getCategories());
+        new HashSet<>(book.getCategories()));
   }
 
   private void sectionsMapper(BookImportDTO dto, List<Section> sections, AdventureBook book) {

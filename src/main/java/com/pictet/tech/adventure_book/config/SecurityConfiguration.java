@@ -13,6 +13,8 @@ public class SecurityConfiguration {
   public SecurityFilterChain filterChain(HttpSecurity http) {
     http.authorizeHttpRequests(authorizationManagerRequestMatcherRegistry ->
             authorizationManagerRequestMatcherRegistry
+                .requestMatchers("/swagger-ui.html/**")
+                .permitAll()
                 .requestMatchers("/v3/api-docs/**")
                 .permitAll()
                 .requestMatchers("/swagger-ui/**")
